@@ -1,87 +1,155 @@
-# Welcome to React Router!
+# Nintendo Games App
 
-A modern, production-ready template for building full-stack React applications using React Router.
+![React Router](https://img.shields.io/badge/Framework-React%20Router-14532d?style=for-the-badge)
+![React](https://img.shields.io/badge/React-19.2.4-0ea5e9?style=for-the-badge)
+![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind%20CSS-0891b2?style=for-the-badge)
+![RAWG API](https://img.shields.io/badge/API-RAWG%20Games-7c2d12?style=for-the-badge)
+![Vite](https://img.shields.io/badge/Build-Vite-334155?style=for-the-badge)
+![Context API](https://img.shields.io/badge/State-Context%20API-1f2937?style=for-the-badge)
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Una app de exploración de juegos Nintendo, con  filtrado por plataforma y búsqueda en tiempo real.
 
-## Features
+## Stack
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+| Capa | Tecnología | Propósito |
+|---|---|---|
+| Frontend | React 19 + React Router 7 | Routing y componentes |
+| Styling | Tailwind CSS 4 | Estilos rápidos y responsive |
+| State | Context API + useReducer | Estado global sin dependencias |
+| API | RAWG.io | Base de datos de juegos |
+| Build | Vite | Dev server y bundling |
+| Deployment | Docker | Containerización |
 
-## Getting Started
+## Quick Start
 
-### Installation
-
-Install the dependencies:
+### Opción 1: Con Docker (Recomendado)
 
 ```bash
-npm install
+docker compose up --build
 ```
 
-### Development
+Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
 
-Start the development server with HMR:
+### Opción 2: Local sin Docker
 
 ```bash
+# 1. Instalar dependencias
+npm install
+
+# 2. Crear archivo .env con tu API key
+echo "VITE_API_KEY=tu_api_key_aqui" > .env
+
+# 3. Iniciar dev server
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+## Variables de Entorno
 
-## Building for Production
+```env
+# Requerido: API key de RAWG.io (gratuito en https://rawg.io/api)
+VITE_API_KEY=
+```
 
-Create a production build:
+## Rutas
+
+| Ruta | Descripción |
+|---|---|
+| `/` | Home con 9 consolas, banner y juegos |
+| `/items/:slug` | Catálogo de juegos de una plataforma |
+| `/items/:id` | Detalle completo de un juego |
+| `*` | Página 404 |
+
+## Características Principales
+
+
+### 🎪 Plataformas
+- Logos de consolas desde `/public`
+- Grid responsive (1, 2, 3 o 4 columnas)
+- Efectos hover con escala y sombra
+
+### 🔍 Búsqueda y Filtros
+- Búsqueda en tiempo real
+- Filtro por plataforma
+- Resultados limitados a 12 por página
+
+### 📄 Detalle de Juego
+- Año de lanzamiento
+- Rating destacado
+- Descripción HTML
+- Plataformas donde se lanzó
+- Botón volver al inicio
+
+## Scripts
 
 ```bash
+# Development
+npm run dev
+
+# Build para producción
 npm run build
+
+# Preview del build
+npm run preview
+
+# Lint (si está configurado)
+npm run lint
+```
+
+
+## Estado Global
+
+El store global usa **Context API + useReducer** con las siguientes acciones:
+
+```typescript
+type State = {
+  games: Game[]           // Array de juegos
+  loading: boolean        // Estado de carga
+  error: string | null    // Mensajes de error
+  query: string          // Búsqueda actual
+  platform: string | null // Plataforma seleccionada
+}
 ```
 
 ## Deployment
 
-### Docker Deployment
-
-To build and run using Docker:
-
+### Docker
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+docker build -t nintendo-games-app .
+docker run -p 5173:5173 nintendo-games-app
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
+### Vercel / Netlify
+```bash
+npm run build
 ```
 
-## Styling
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+## API Integration
 
----
+La app consume **RAWG.io API** (gratuito):
 
-Built with ❤️ using React Router.
+```
+GET https://rawg.io/api/games?platforms=7&key=API_KEY
+GET https://rawg.io/api/games/{id}?key=API_KEY
+```
+
+Documentación: https://rawg.io/api
+
+## Troubleshooting
+
+### "API Key inválida"
+Asegúrate de que `VITE_API_KEY` esté en `.env` y sea válida en https://rawg.io/api
+
+### "Juegos no cargan"
+- Verifica la conexión a internet
+- Revisa la API key en el tab Network
+- Intenta recargar la página
+
+### Puerto 5173 en uso
+```bash
+npm run dev -- --port 3000
+```
+
+## Licencia
+
+MIT 
