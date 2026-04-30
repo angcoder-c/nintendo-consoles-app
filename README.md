@@ -27,7 +27,7 @@ Una app de exploración de juegos Nintendo, con  filtrado por plataforma y búsq
 ### Opción 1: Con Docker (Recomendado)
 
 ```bash
-docker compose up --build
+docker compose up --build -d
 ```
 
 Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
