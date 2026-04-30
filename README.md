@@ -9,6 +9,8 @@
 
 Una app de exploración de juegos Nintendo, con  filtrado por plataforma y búsqueda en tiempo real.
 
+![run.gif](https://github.com/angcoder-c/nintendo-consoles-app/blob/main/demo/run.gif)
+
 ## Stack
 
 | Capa | Tecnología | Propósito |
