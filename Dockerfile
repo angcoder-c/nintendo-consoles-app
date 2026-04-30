@@ -1,22 +1,21 @@
-FROM node:20-alpine AS development-dependencies-env
-COPY . /app
-WORKDIR /app
-RUN npm ci
-
-FROM node:20-alpine AS production-dependencies-env
-COPY ./package.json package-lock.json /app/
-WORKDIR /app
-RUN npm ci --omit=dev
-
-FROM node:20-alpine AS build-env
-COPY . /app/
-COPY --from=development-dependencies-env /app/node_modules /app/node_modules
-WORKDIR /app
-RUN npm run build
-
 FROM node:20-alpine
-COPY ./package.json package-lock.json /app/
-COPY --from=production-dependencies-env /app/node_modules /app/node_modules
-COPY --from=build-env /app/build /app/build
+
 WORKDIR /app
-CMD ["npm", "run", "start"]
+
+# Copiar package files
+COPY package*.json ./
+
+# Copiar .env si existe (para desarrollo)
+COPY .env* ./
+
+# Instalar npm globalmente para asegurar disponibilidad
+RUN npm install -g npm@latest
+
+# Copiar el código
+COPY . .
+
+# Exponer puerto
+EXPOSE 5173
+
+# El comando se pasará desde docker-compose
+CMD ["sh", "-c", "npm install && npm run dev -- --host"]
