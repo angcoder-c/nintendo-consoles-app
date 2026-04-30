@@ -114,8 +114,7 @@ type State = {
 
 ### Docker
 ```bash
-docker build -t nintendo-games-app .
-docker run -p 5173:5173 nintendo-games-app
+docker compose up -d --build
 ```
 
 ### Vercel / Netlify
